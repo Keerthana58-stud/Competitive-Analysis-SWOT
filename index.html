@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify Competitive Analysis & SWOT Dashboard | Product Management Case Study</title>
+  <meta name="description" content="A premium product management analysis dashboard exploring Spotify's SWOT, competitor strategies (Apple Music, YouTube Music), and a proposed Smart AI Playlist Companion.">
+  <meta name="author" content="Product Management Candidate">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <!-- Spotify-style logo icon -->
+        <svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.893-.982-.336.076-.67-.135-.746-.472-.076-.336.135-.67.472-.746 3.856-.88 7.15-.506 9.822 1.13.295.18.387.563.205.863zm1.224-2.723c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.078-1.182-.413.125-.85-.107-.975-.52-.125-.413.107-.85.52-.975 3.666-1.112 8.232-.57 11.347 1.346.368.226.488.708.26 1.071zm.106-2.833C14.484 8.75 8.703 8.56 5.352 9.577c-.512.155-1.045-.133-1.2-.646-.155-.513.133-1.044.646-1.2 3.854-1.17 10.228-.95 14.2 1.41.46.273.61.87.337 1.33-.273.46-.87.61-1.33.337z"/>
+        </svg>
+        <span class="logo-text">SkillCraft SWOT</span>
+      </div>
+      
+      <nav class="nav-menu">
+        <ul class="nav-links">
+          <li>
+            <a class="nav-item active" data-tab="overview" id="nav-overview">
+              <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              <span>Market Overview</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-tab="spotify-swot" id="nav-swot">
+              <svg viewBox="0 0 24 24"><path d="M4 11h5V5H4v6zm0 7h5v-6H4v6zm6 0h5v-6h-5v6zm6 0h5v-6h-5v6zm-6-7h5V5h-5v6zm6-6v6h5V5h-5z"/></svg>
+              <span>Spotify SWOT</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-tab="competitors" id="nav-competitors">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              <span>Competitors</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-tab="comparison" id="nav-comparison">
+              <svg viewBox="0 0 24 24"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 18h10v-2H2v2z"/></svg>
+              <span>Feature Matrix</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-tab="simulator" id="nav-simulator">
+              <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6zm-2 16c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+              <span>AI Vibe Simulator</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-tab="takeaways" id="nav-takeaways">
+              <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></svg>
+              <span>Strategic Insights</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div>Competitive SWOT Analysis</div>
+        <div>Spotify vs. Competitors</div>
+        <div style="margin-top: 8px;">Designed for Product Managers</div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- ==============================================
+           MARKET OVERVIEW PAGE
+           ============================================== -->
+      <section id="overview" class="page active">
+        <header class="page-header">
+          <div class="page-title-group">
+            <h1>Competitive Analysis Dashboard</h1>
+            <p class="page-subtitle">Strategic overview of the music streaming market: Spotify vs. Top Competitors</p>
+          </div>
+          <span class="header-badge">Market Intelligence</span>
+        </header>
+        
+        <div class="dashboard-grid">
+          <!-- Spotify Card -->
+          <div class="card card-spotify">
+            <div class="card-header">
+              <div class="brand-info">
+                <div class="brand-icon spotify-bg">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.51 14.42c-.22.36-.68.49-1.05.26-2.3-1.41-5.2-1.72-8.61-.95-.41.09-.83-.17-.92-.58-.09-.41.17-.83.58-.92 3.73-.85 6.94-.49 9.54 1.1.37.23.49.7.26 1.09zm1.46-2.73c-.28.45-.87.6-1.32.32-2.63-1.62-6.65-2.1-9.76-1.15-.5.15-1.03-.13-1.18-.63-.15-.5.13-1.03.63-1.18 3.56-1.08 8-1.57 11.02.29.45.27.6.87.31 1.35zm.11-2.84C15.01 8.78 9.3 8.58 6 9.58c-.58.18-1.2-.15-1.38-.73-.18-.58.15-1.2.73-1.38 3.86-1.17 10.15-.93 14.07 1.4.52.3 1.2.1 1.5-.42.3-.52.1-1.2-.42-1.5z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="brand-title">Spotify</h3>
+                  <span class="brand-tag">Market Leader</span>
+                </div>
+              </div>
+              <span class="badge-pill badge-yes">Core Product</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6;">
+              Spotify is one of the world's leading music streaming platforms, offering millions of songs, podcasts, playlist ecosystems, and industry-defining personalized recommendation systems.
+            </p>
+            <div class="metric-grid">
+              <div class="metric-item">
+                <span class="metric-value">600M+</span>
+                <span class="metric-label">Active Users</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">236M+</span>
+                <span class="metric-label">Premium Users</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Apple Music Card -->
+          <div class="card card-apple">
+            <div class="card-header">
+              <div class="brand-info">
+                <div class="brand-icon apple-bg">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.82M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.56 2.95-1.39z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="brand-title">Apple Music</h3>
+                  <span class="brand-tag">Competitor 1</span>
+                </div>
+              </div>
+              <span class="badge-pill badge-good" style="border-color: var(--apple-color); color: var(--apple-color);">Premium</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6;">
+              Apple's premium music service focusing on high-fidelity audio engineering, Spatial Audio, tight iOS system integration, and a unified ecosystem workflow for hardware buyers.
+            </p>
+            <div class="metric-grid">
+              <div class="metric-item">
+                <span class="metric-value">100M+</span>
+                <span class="metric-label">Catalog Songs</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">No Free</span>
+                <span class="metric-label">Tier Mode</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- YouTube Music Card -->
+          <div class="card card-youtube">
+            <div class="card-header">
+              <div class="brand-info">
+                <div class="brand-icon youtube-bg">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-7c-1.38 0-2.5 1.12-2.5 2.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5-1.12-2.5-2.5-2.5zm-1.5 4.5v-4l3.5 2-3.5 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="brand-title">YouTube Music</h3>
+                  <span class="brand-tag">Competitor 2</span>
+                </div>
+              </div>
+              <span class="badge-pill badge-good" style="border-color: var(--youtube-color); color: var(--youtube-color);">Free / Premium</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6;">
+              Google's visual-heavy music streamer combining typical audio streaming with YouTube's massive vault of user uploads, live concert footage, and cover videos.
+            </p>
+            <div class="metric-grid">
+              <div class="metric-item">
+                <span class="metric-value">100M+</span>
+                <span class="metric-label">Premium Users</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">Video-First</span>
+                <span class="metric-label">Integration</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; margin-top: 32px;">
+          <h3 style="font-size: 18px; margin-bottom: 12px; color: var(--text-main); font-family: 'Outfit';">Executive Strategic Summary</h3>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">
+            The music streaming landscape is highly competitive with minor differences in catalogs, prompting platforms to differentiate based on <strong>technology ecosystems</strong> (Apple), <strong>user-generated media</strong> (YouTube), and <strong>personalization algorithms</strong> (Spotify).
+          </p>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">
+            While Spotify remains the clear leader in overall active user base and discovery loops, competitors are leveraging ecosystem advantages and high-fidelity offerings to close the gap. Maintaining algorithms and addressing feature gaps in context-aware recommendations represents Spotify's key growth vector.
+          </p>
+        </div>
+      </section>
+      
+      <!-- ==============================================
+           SPOTIFY SWOT MATRIX PAGE
+           ============================================== -->
+      <section id="spotify-swot" class="page">
+        <header class="page-header">
+          <div class="page-title-group">
+            <h1>Spotify SWOT Analysis</h1>
+            <p class="page-subtitle">Interactive matrix detailing Spotify's internal strengths and weaknesses, alongside market opportunities and threats.</p>
+          </div>
+          <span class="header-badge" style="border-color: var(--primary); color: var(--primary); background: rgba(29,185,84,0.1);">Interactive Matrix</span>
+        </header>
+        
+        <div class="swot-matrix">
+          
+          <!-- Strengths (S) -->
+          <div class="swot-quadrant swot-s-quad">
+            <div class="quadrant-header">
+              <span class="quadrant-letter">S</span>
+              <div class="quadrant-title-group">
+                <h3>Strengths</h3>
+                <p>Internal positives, competitive edges</p>
+              </div>
+            </div>
+            <ul class="swot-list">
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">Excellent Recommendation Algorithm</span>
+                  <p class="swot-item-desc">Collaborative filtering and machine learning networks (like discover weekly and daily mixes) drive massive user retention and industry-leading engagement metrics.</p>
+                </div>
+              </li>
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">Massive Podcast Catalog</span>
+                  <p class="swot-item-desc">Strategic licensing deals and publishing tools (like Spotify for Podcasters) have successfully converted Spotify from an audio-only streaming platform to an all-in-one talk media publisher.</p>
+                </div>
+              </li>
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">Ubiquitous Cross-Platform Ecosystem</span>
+                  <p class="swot-item-desc">Spotify Connect allows flawless device switching across smart TVs, gaming consoles, watches, and smart speakers, bypassing hardware ecosystem lock-ins.</p>
+                </div>
+              </li>
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">Free Ad-Supported Entry Tier</span>
+                  <p class="swot-item-desc">Serves as a highly successful conversion funnel, feeding users into premium packages while monetizing casual listeners via audio and display advertisement systems.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Weaknesses (W) -->
+          <div class="swot-quadrant swot-w-quad">
+            <div class="quadrant-header">
+              <span class="quadrant-letter">W</span>
+              <div class="quadrant-title-group">
+                <h3>Weaknesses</h3>
+                <p>Internal negatives, operational gaps</p>
+              </div>
+            </div>
+            <ul class="swot-list">
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">Delayed HiFi Audio Deployment</span>
+                  <p class="swot-item-desc">While Apple Music and Amazon offer Lossless and Dolby Atmos spatial audio at no extra charge, Spotify's announced high-fidelity tier has lagged behind schedule, creating a value-proposition gap for audio enthusiasts.</p>
+                </div>
+              </li>
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">Limited OS Integration Advantage</span>
+                  <p class="swot-item-desc">Lacks native OS control over default voice assistants on iOS devices compared to Siri/Apple Music, adding micro-friction when controlling media hands-free.</p>
+                </div>
+              </li>
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">Cluttered User Experience Mix</span>
+                  <p class="swot-item-desc">Integrating podcasts, music, and audiobooks into a single feed can create UI clutter and overwhelm music-centric listeners who seek a focused playback dashboard.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Opportunities (O) -->
+          <div class="swot-quadrant swot-o-quad">
+            <div class="quadrant-header">
+              <span class="quadrant-letter">O</span>
+              <div class="quadrant-title-group">
+                <h3>Opportunities</h3>
+                <p>External trends to capitalize on</p>
+              </div>
+            </div>
+            <ul class="swot-list">
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">AI Mood & Activity Smart Playlists</span>
+                  <p class="swot-item-desc">Leveraging context indicators (location, calendar data, activity, weather) to deliver adaptive playlists in real-time, moving beyond history-only suggestions.</p>
+                </div>
+              </li>
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">Deeper Concert & Merchandising Ties</span>
+                  <p class="swot-item-desc">Expanding direct ticket sales, geo-targeted concert promotions, and exclusive fan merchandise stores to capture a larger percentage of live event economy revenues.</p>
+                </div>
+              </li>
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">Smart Wearable & Automobile In-roads</span>
+                  <p class="swot-item-desc">Designing deeper software integration profiles for standalone smart watches, automotive consoles (like Apple CarPlay and Android Auto), and home automation hubs.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Threats (T) -->
+          <div class="swot-quadrant swot-t-quad">
+            <div class="quadrant-header">
+              <span class="quadrant-letter">T</span>
+              <div class="quadrant-title-group">
+                <h3>Threats</h3>
+                <p>External variables and risks</p>
+              </div>
+            </div>
+            <ul class="swot-list">
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">Ecosystem Bundle Advantages</span>
+                  <p class="swot-item-desc">Apple Music bundled with iCloud/Apple One services creates financial incentives for consumers to switch, making standalone subscriptions less compelling.</p>
+                </div>
+              </li>
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">YouTube Video Catalog Vault</span>
+                  <p class="swot-item-desc">YouTube Music's immediate access to live recordings, covers, and music videos is difficult to replicate, threatening Spotify's dominance among younger demographics.</p>
+                </div>
+              </li>
+              <li class="swot-item" onclick="toggleSwotItem(this)">
+                <span class="swot-bullet"></span>
+                <div class="swot-item-content">
+                  <span class="swot-item-title">Rising Royalties and Licensing Expenses</span>
+                  <p class="swot-item-desc">Record label cartels hold massive pricing power. Licensing fee negotiations directly threaten operational margins, requiring diversified revenue channels.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+        </div>
+        
+        <div style="text-align: center; color: var(--text-muted); font-size: 13px;">
+          <p>💡 Tip: Click on any SWOT card item above to expand and review detailed analysis points.</p>
+        </div>
+      </section>
+      
+      <!-- ==============================================
+           COMPETITOR PROFILES PAGE
+           ============================================== -->
+      <section id="competitors" class="page">
+        <header class="page-header">
+          <div class="page-title-group">
+            <h1>Competitor Analysis</h1>
+            <p class="page-subtitle">Deep-dive profiles and strategic vectors for major audio streaming competitors.</p>
+          </div>
+          <span class="header-badge" style="border-color: var(--apple-color); color: var(--apple-color); background: rgba(252,60,68,0.05);">Intelligence Detail</span>
+        </header>
+        
+        <div class="competitor-nav">
+          <button class="comp-tab active-apple" onclick="switchCompetitorTab('apple')">Apple Music</button>
+          <button class="comp-tab" onclick="switchCompetitorTab('youtube')">YouTube Music</button>
+        </div>
+        
+        <!-- Apple Music Panel -->
+        <div id="comp-pane-apple" class="comp-content-pane active">
+          <div class="comp-dashboard">
+            <div class="comp-overview-card">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="brand-icon apple-bg">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.82M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.56 2.95-1.39z"/>
+                  </svg>
+                </div>
+                <h2 style="font-size: 24px; color: var(--text-main);">Apple Music Profile</h2>
+              </div>
+              <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6;">
+                Apple Music relies heavily on high audio specifications (Lossless, Dolby Atmos Spatial Audio) and ecosystem lock-in (Apple One, iOS integrations). It targets premium users and audiophiles who use hardware like AirPods Max or HomePods.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                <div style="display: flex; justify-content: space-between; font-size: 13px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+                  <span style="color: var(--text-muted);">Audience Match</span>
+                  <span style="font-weight: 600; color: var(--text-main);">iOS Power Users / Audiophiles</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+                  <span style="color: var(--text-muted);">Pricing Strategy</span>
+                  <span style="font-weight: 600; color: var(--text-main);">Premium Only (No Free Tier)</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                  <span style="color: var(--text-muted);">Integration Edge</span>
+                  <span style="font-weight: 600; color: var(--text-main);">Siri, Apple Watch, Apple Fitness+</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="comp-grid-swot">
+              <!-- Strengths -->
+              <div class="comp-swot-block">
+                <h4 class="comp-swot-title strengths-title"><span></span>Strengths</h4>
+                <ul class="comp-swot-list">
+                  <li>Lossless and spatial audio standard at no extra cost</li>
+                  <li>Deep integration across iOS, iPadOS, macOS, and watchOS</li>
+                  <li>Unified catalog with native music library files</li>
+                  <li>Exclusive content, radio channels, and live events</li>
+                </ul>
+              </div>
+              <!-- Weaknesses -->
+              <div class="comp-swot-block">
+                <h4 class="comp-swot-title weaknesses-title"><span></span>Weaknesses</h4>
+                <ul class="comp-swot-list">
+                  <li>Android, Windows, and web apps feel secondary</li>
+                  <li>Algorithmic recommendation engines are less granular</li>
+                  <li>No free ad-supported tier to capture onboarding users</li>
+                </ul>
+              </div>
+              <!-- Opportunities -->
+              <div class="comp-swot-block">
+                <h4 class="comp-swot-title opportunities-title"><span></span>Opportunities</h4>
+                <ul class="comp-swot-list">
+                  <li>Improving cross-platform experiences for Android users</li>
+                  <li>Enhancing personalization loops and user playlist tools</li>
+                  <li>Adding social discovery features to profiles</li>
+                </ul>
+              </div>
+              <!-- Threats -->
+              <div class="comp-swot-block">
+                <h4 class="comp-swot-title threats-title"><span></span>Threats</h4>
+                <ul class="comp-swot-list">
+                  <li>Spotify's superior social graph and sharing dominance</li>
+                  <li>YouTube Music's video ecosystem for younger audiences</li>
+                  <li>New specialized AI music curation services</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- YouTube Music Panel -->
+        <div id="comp-pane-youtube" class="comp-content-pane">
+          <div class="comp-dashboard">
+            <div class="comp-overview-card">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="brand-icon youtube-bg">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-7c-1.38 0-2.5 1.12-2.5 2.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5-1.12-2.5-2.5-2.5zm-1.5 4.5v-4l3.5 2-3.5 2z"/>
+                  </svg>
+                </div>
+                <h2 style="font-size: 24px; color: var(--text-main);">YouTube Music Profile</h2>
+              </div>
+              <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6;">
+                YouTube Music combines standard music library streaming with the massive visual video content vault of YouTube. It targets a highly diverse global audience, leveraging user watch histories to construct algorithms.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                <div style="display: flex; justify-content: space-between; font-size: 13px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+                  <span style="color: var(--text-muted);">Audience Match</span>
+                  <span style="font-weight: 600; color: var(--text-main);">Gen Z / Video Lovers / Global</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+                  <span style="color: var(--text-muted);">Pricing Strategy</span>
+                  <span style="font-weight: 600; color: var(--text-main);">Ad-Supported Free / Premium Bundled</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                  <span style="color: var(--text-muted);">Integration Edge</span>
+                  <span style="font-weight: 600; color: var(--text-main);">YouTube Video Search & History</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="comp-grid-swot">
+              <!-- Strengths -->
+              <div class="comp-swot-block">
+                <h4 class="comp-swot-title strengths-title"><span></span>Strengths</h4>
+                <ul class="comp-swot-list">
+                  <li>Unmatched catalog of unofficial releases, live sets, and remixes</li>
+                  <li>Seamless shifting between official audio tracks and music videos</li>
+                  <li>Excellent search query support (looks up files by lyric snippets)</li>
+                  <li>Large global audience via YouTube's existing ecosystem</li>
+                </ul>
+              </div>
+              <!-- Weaknesses -->
+              <div class="comp-swot-block">
+                <h4 class="comp-swot-title weaknesses-title"><span></span>Weaknesses</h4>
+                <ul class="comp-swot-list">
+                  <li>User interface can feel cluttered and busy</li>
+                  <li>Audio quality and bitrates are inconsistent</li>
+                  <li>Playlist creation and library management are less intuitive</li>
+                </ul>
+              </div>
+              <!-- Opportunities -->
+              <div class="comp-swot-block">
+                <h4 class="comp-swot-title opportunities-title"><span></span>Opportunities</h4>
+                <ul class="comp-swot-list">
+                  <li>Improving premium audio compression and file standards</li>
+                  <li>Redesigning library navigation and discovery controls</li>
+                  <li>Integrating more podcast content via YouTube's media pipeline</li>
+                </ul>
+              </div>
+              <!-- Threats -->
+              <div class="comp-swot-block">
+                <h4 class="comp-swot-title threats-title"><span></span>Threats</h4>
+                <ul class="comp-swot-list">
+                  <li>Spotify's playlist curation and community sharing loops</li>
+                  <li>Apple Music's high-spec lossless audio offerings</li>
+                  <li>Rapidly developing independent AI music startups</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ==============================================
+           FEATURE COMPARISON & GAP ANALYSIS PAGE
+           ============================================== -->
+      <section id="comparison" class="page">
+        <header class="page-header">
+          <div class="page-title-group">
+            <h1>Competitive Feature Matrix</h1>
+            <p class="page-subtitle">Granular comparison of music streaming features, highlighting the identified feature gaps.</p>
+          </div>
+          <span class="header-badge" style="border-color: var(--primary); color: var(--primary); background: rgba(29,185,84,0.1);">Gap Analysis</span>
+        </header>
+        
+        <div class="table-controls">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" id="feature-search" placeholder="Search features..." oninput="filterFeatures()">
+          </div>
+          <div class="filter-pills">
+            <button class="filter-pill active" onclick="filterCategory('all')">All Features</button>
+            <button class="filter-pill" onclick="filterCategory('gaps')">Strategic Gaps</button>
+          </div>
+        </div>
+        
+        <div class="table-container">
+          <table class="feature-table" id="feature-matrix-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Spotify</th>
+                <th>Apple Music</th>
+                <th>YouTube Music</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Row 1 -->
+              <tr data-category="general">
+                <td>
+                  <span class="feature-name">Free Version</span>
+                  <span class="feature-desc">Availability of ad-supported catalog streaming</span>
+                </td>
+                <td><span class="badge-pill badge-yes">✅ Yes</span></td>
+                <td><span class="badge-pill badge-no">❌ No</span></td>
+                <td><span class="badge-pill badge-yes">✅ Yes</span></td>
+              </tr>
+              <!-- Row 2 -->
+              <tr data-category="general">
+                <td>
+                  <span class="feature-name">Personalized Recommendations</span>
+                  <span class="feature-desc">Quality and consistency of algorithmic recommendations</span>
+                </td>
+                <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
+                <td><span class="stars">⭐⭐⭐⭐</span></td>
+                <td><span class="stars">⭐⭐⭐⭐</span></td>
+              </tr>
+              <!-- Row 3 -->
+              <tr data-category="general">
+                <td>
+                  <span class="feature-name">Podcasts Integration</span>
+                  <span class="feature-desc">Depth and focus of talk-show library</span>
+                </td>
+                <td><span class="badge-pill badge-yes">Excellent</span></td>
+                <td><span class="badge-pill badge-limited">Limited</span></td>
+                <td><span class="badge-pill badge-moderate">Moderate</span></td>
+              </tr>
+              <!-- Row 4 -->
+              <tr data-category="general">
+                <td>
+                  <span class="feature-name">Music Videos</span>
+                  <span class="feature-desc">Availability of official videos, concerts, and live footage</span>
+                </td>
+                <td><span class="badge-pill badge-limited">Limited</span></td>
+                <td><span class="badge-pill badge-limited">Limited</span></td>
+                <td><span class="badge-pill badge-yes">Excellent</span></td>
+              </tr>
+              <!-- Row 5 -->
+              <tr data-category="general">
+                <td>
+                  <span class="feature-name">Cross Platform Support</span>
+                  <span class="feature-desc">Availability and quality across multiple operating systems</span>
+                </td>
+                <td><span class="badge-pill badge-yes">Excellent</span></td>
+                <td><span class="badge-pill badge-good">Good</span></td>
+                <td><span class="badge-pill badge-yes">Excellent</span></td>
+              </tr>
+              <!-- Row 6 -->
+              <tr data-category="general">
+                <td>
+                  <span class="feature-name">Lossless High-Fi Audio</span>
+                  <span class="feature-desc">CD-quality, high-bitrate streaming catalog</span>
+                </td>
+                <td><span class="badge-pill badge-limited">Varies / Lagging</span></td>
+                <td><span class="badge-pill badge-yes">Excellent</span></td>
+                <td><span class="badge-pill badge-good">Good</span></td>
+              </tr>
+              <!-- Row 7 -->
+              <tr data-category="general">
+                <td>
+                  <span class="feature-name">Social Curation</span>
+                  <span class="feature-desc">Friend activities, joint playlists, and ecosystem sharing</span>
+                </td>
+                <td><span class="badge-pill badge-yes">Excellent</span></td>
+                <td><span class="badge-pill badge-good">Basic</span></td>
+                <td><span class="badge-pill badge-good">Basic</span></td>
+              </tr>
+              <!-- Row 8 (THE GAP ROW) -->
+              <tr data-category="gap" class="row-gap-highlight">
+                <td>
+                  <span class="feature-name" style="color: var(--primary);">AI Mood & Activity Smart Playlist Planner</span>
+                  <span class="feature-desc">Real-time adaptive curation based on mood, activity, calendar, and weather</span>
+                  <span class="badge-pill badge-yes" style="font-size: 9px; padding: 2px 6px; margin-top: 4px; display: inline-flex;">PROPOSED SOLUTION</span>
+                </td>
+                <td><span class="badge-pill badge-no" style="font-weight:700;">❌ Missing (Gap)</span></td>
+                <td><span class="badge-pill badge-no">❌ Missing</span></td>
+                <td><span class="badge-pill badge-no">❌ Missing</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div style="background-color: var(--bg-surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+          <div>
+            <h3 style="font-size: 18px; color: var(--text-main); margin-bottom: 12px; font-family: 'Outfit';">The Feature Gap: Context-Aware Playlisting</h3>
+            <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px;">
+              Current music recommendation engines rely almost entirely on <strong>historical listening patterns</strong>. While excellent for discovering similar styles, this setup fails to capture immediate context.
+            </p>
+            <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6;">
+              A user studying in the rain needs different music than the same user studying on a sunny morning, or someone doing a high-intensity workout. By leveraging immediate contextual cues (activity, weather, calendars), Spotify can pioneer a new tier of personalized listening.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size: 18px; color: var(--text-main); margin-bottom: 12px; font-family: 'Outfit';">Proposed Solution: Smart AI Playlist Companion</h3>
+            <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">
+              An adaptive UI module that queries context signals to build, adjust, and update a real-time playlist for the user's situation.
+            </p>
+            <div style="display: flex; gap: 12px;">
+              <button class="btn btn-primary" onclick="showSimulatorTab()">Open Live Vibe Simulator</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ==============================================
+           AI VIBE SIMULATOR (FEATURE DEMO)
+           ============================================== -->
+      <section id="simulator" class="page">
+        <header class="page-header">
+          <div class="page-title-group">
+            <h1>Smart AI Playlist Companion</h1>
+            <p class="page-subtitle">Product Concept Sandbox: See how the proposed AI playlist engine adjusts music lists based on your inputs.</p>
+          </div>
+          <span class="header-badge" style="border-color: var(--primary); color: var(--primary); background: rgba(29,185,84,0.1);">Interactive Prototype</span>
+        </header>
+        
+        <div class="simulator-layout">
+          <!-- Control Panel -->
+          <div class="simulator-controls">
+            <!-- Mood Grid -->
+            <div class="control-group">
+              <span class="control-label">User Mood Status</span>
+              <div class="mood-grid">
+                <button class="mood-btn active" data-mood="focused" onclick="updateSimulator('mood', 'focused')">
+                  <span>🎧</span>
+                  <span>Focus</span>
+                </button>
+                <button class="mood-btn" data-mood="energetic" onclick="updateSimulator('mood', 'energetic')">
+                  <span>🔥</span>
+                  <span>Energy</span>
+                </button>
+                <button class="mood-btn" data-mood="chill" onclick="updateSimulator('mood', 'chill')">
+                  <span>😌</span>
+                  <span>Chill</span>
+                </button>
+                <button class="mood-btn" data-mood="happy" onclick="updateSimulator('mood', 'happy')">
+                  <span>🥳</span>
+                  <span>Happy</span>
+                </button>
+                <button class="mood-btn" data-mood="rainy" onclick="updateSimulator('mood', 'rainy')">
+                  <span>🌧️</span>
+                  <span>Melancholic</span>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Activity Selector -->
+            <div class="control-group">
+              <span class="control-label">Current Activity Context</span>
+              <div class="select-pills" id="activity-pills">
+                <button class="pill-btn active" data-activity="study" onclick="updateSimulator('activity', 'study')">📚 Studying / Work</button>
+                <button class="pill-btn" data-activity="workout" onclick="updateSimulator('activity', 'workout')">💪 High Intensity Workout</button>
+                <button class="pill-btn" data-activity="commute" onclick="updateSimulator('activity', 'commute')">🚗 Commuting / Travel</button>
+                <button class="pill-btn" data-activity="relax" onclick="updateSimulator('activity', 'relax')">☕ Winding Down</button>
+              </div>
+            </div>
+            
+            <!-- Weather Selector -->
+            <div class="control-group">
+              <span class="control-label">Weather Vibe</span>
+              <div class="select-pills" id="weather-pills">
+                <button class="pill-btn active" data-weather="sunny" onclick="updateSimulator('weather', 'sunny')">☀️ Sunny</button>
+                <button class="pill-btn" data-weather="rainy" onclick="updateSimulator('weather', 'rainy')">🌧️ Rainy / Gloomy</button>
+                <button class="pill-btn" data-weather="cloudy" onclick="updateSimulator('weather', 'cloudy')">☁️ Overcast</button>
+                <button class="pill-btn" data-weather="snowy" onclick="updateSimulator('weather', 'snowy')">❄️ Cold / Snowy</button>
+              </div>
+            </div>
+            
+            <!-- Time of Day Selector -->
+            <div class="control-group">
+              <span class="control-label">Time of Day</span>
+              <div class="select-pills" id="time-pills">
+                <button class="pill-btn active" data-time="morning" onclick="updateSimulator('time', 'morning')">🌅 Morning</button>
+                <button class="pill-btn" data-time="afternoon" onclick="updateSimulator('time', 'afternoon')">☀️ Afternoon</button>
+                <button class="pill-btn" data-time="evening" onclick="updateSimulator('time', 'evening')">🌆 Evening</button>
+                <button class="pill-btn" data-time="night" onclick="updateSimulator('time', 'night')">🌌 Late Night</button>
+              </div>
+            </div>
+            
+            <!-- Energy level slider -->
+            <div class="control-group">
+              <span class="control-label">Desired Energy Level</span>
+              <div class="slider-container">
+                <input type="range" id="energy-slider" min="10" max="100" value="40" oninput="updateSliderValue(this.value)">
+                <span class="slider-val" id="energy-slider-val">40%</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Display Panel -->
+          <div class="simulator-display">
+            <div class="display-header">
+              <div class="playlist-info">
+                <h2 id="sim-playlist-title">Smart Vibe Playlist</h2>
+                <div class="playlist-tagline">
+                  <span id="sim-playlist-meta">Generating context...</span>
+                  <span class="sync-indicator">
+                    <span class="sync-dot"></span>
+                    <span>AI Engine Active</span>
+                  </span>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="simTriggerRegen()">⚡ Re-Vibe Playlist</button>
+            </div>
+            
+            <!-- Vibe Indicators -->
+            <div class="vibe-meter-box">
+              <div class="vibe-stat">
+                <span class="vibe-stat-label">BPM Focus Index</span>
+                <span class="vibe-stat-val" id="val-bpm">90 BPM</span>
+                <div class="vibe-progress">
+                  <div class="vibe-progress-bar" id="bar-bpm" style="width: 45%;"></div>
+                </div>
+              </div>
+              <div class="vibe-stat">
+                <span class="vibe-stat-label">Acoustic Comfort</span>
+                <span class="vibe-stat-val" id="val-acoustic">82%</span>
+                <div class="vibe-progress">
+                  <div class="vibe-progress-bar" id="bar-acoustic" style="width: 82%;"></div>
+                </div>
+              </div>
+              <div class="vibe-stat">
+                <span class="vibe-stat-label">Dynamic Adaptability</span>
+                <span class="vibe-stat-val" id="val-adaptability">Active</span>
+                <div class="vibe-progress">
+                  <div class="vibe-progress-bar" id="bar-adaptability" style="width: 100%; background-color: var(--primary);"></div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Tracks Output -->
+            <div class="tracks-container" id="playlist-tracks">
+              <!-- Tracks inserted dynamically by JS -->
+            </div>
+            
+            <!-- Actions -->
+            <div class="action-row">
+              <button class="btn btn-secondary" onclick="alert('Demo: Syncing with Calendar API... Sync complete!')">📅 Link Calendar</button>
+              <button class="btn btn-primary" onclick="alert('Demo: Smart playlist saved directly to your Spotify Library!')">➕ Save to Library</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ==============================================
+           STRATEGIC INSIGHTS & TAKEAWAYS PAGE
+           ============================================== -->
+      <section id="takeaways" class="page">
+        <header class="page-header">
+          <div class="page-title-group">
+            <h1>Strategic Insights & Takeaways</h1>
+            <p class="page-subtitle">High-level recommendations, case-study methodologies, and product takeaways.</p>
+          </div>
+          <span class="header-badge">PM Case Study</span>
+        </header>
+        
+        <div class="insights-layout">
+          
+          <div class="insight-block">
+            <h2>Product Management Recommendations</h2>
+            <div class="insight-grid">
+              <div class="insight-card">
+                <h3>1. Contextual Signals Integration</h3>
+                <p>
+                  Spotify should secure third-party permissions to capture system cues (local forecast APIs, user calendar events, ambient motion/speed indicators) to automate playlist switches without forcing users to type details manually.
+                </p>
+              </div>
+              
+              <div class="insight-card">
+                <h3>2. High-Fi / Spatial Tier Differentiation</h3>
+                <p>
+                  Deploy the highly anticipated "HiFi / Lossless" option. Since rivals Apple Music and YouTube Music bundles already offer premium audio specs, Spotify must pair HiFi with exclusive acoustic insights to preserve its pricing premium.
+                </p>
+              </div>
+              
+              <div class="insight-card">
+                <h3>3. Social Listening Circles</h3>
+                <p>
+                  Differentiate from Apple Music's ecosystem advantage by scaling community assets. Introduce regional listening circles, group audio channels, and seamless cross-platform playlist voting metrics.
+                </p>
+              </div>
+              
+              <div class="insight-card">
+                <h3>4. Focused UI Customizations</h3>
+                <p>
+                  Introduce simple UX toggles allowing music-only listeners to exclude podcasts and audiobooks from their primary content grids, resolving clutter complaints.
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="why-topic-box">
+            <h3>Case Study Focus: Why Spotify?</h3>
+            <p>
+              Analyzing a widely used consumer platform like Spotify is highly effective for a Product Management interview. The competitive vectors between Spotify, Apple Music, and YouTube Music highlight classic strategic trade-offs:
+            </p>
+            <ul style="margin-left: 20px; color: var(--text-muted); font-size: 13.5px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px;">
+              <li><strong>Ecosystem Advantage vs. Hardware Agnosticism</strong>: Apple locks users in via device ecosystems; Spotify responds by staying platform-agnostic (Spotify Connect).</li>
+              <li><strong>Algorithmic Curation vs. User-Generated Video Vaults</strong>: Spotify leverages discovery algorithms, while YouTube uses its massive library of user-submitted media.</li>
+              <li><strong>Real-World Application</strong>: Proposing the Smart AI Playlist Companion highlights customer-centric feature scoping and shows how to bridge feature gaps using contextual APIs.</li>
+            </ul>
+          </div>
+          
+        </div>
+      </section>
+      
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
